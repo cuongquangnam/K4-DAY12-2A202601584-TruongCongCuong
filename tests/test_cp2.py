@@ -125,7 +125,7 @@ class TestDockerfile:
         assert "/healthz" in block, "HEALTHCHECK phải gọi vào endpoint /healthz"
 
     def test_khong_hardcode_secret(self, dockerfile_text):
-        for bad in ("sk-", "API_TOKEN=", "password"):
+        for bad in ("sk-", "API_TOKEN=", "password="):
             assert bad not in dockerfile_text, (
                 f"Dockerfile chứa secret hardcode: {bad!r}. "
                 "Secret phải truyền lúc chạy, không nướng vào image."

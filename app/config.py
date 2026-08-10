@@ -41,9 +41,13 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    # TODO (CP1): khai báo 7 trường theo bảng trên, ví dụ:
-    #     port: int = 8000
-    #     api_token: str
+    port: int = 8000
+    api_token: str                 # Bắt buộc — app chết ngay nếu thiếu (fail-fast)
+    redis_url: str = "redis://localhost:6379/0"
+    refill_per_minute: int = 10
+    bucket_capacity: float = 10.0
+    log_level: str = "INFO"
+    daily_budget_usd: float = 1.0
 
 
 @lru_cache(maxsize=1)
